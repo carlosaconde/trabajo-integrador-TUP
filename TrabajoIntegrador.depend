@@ -1,0 +1,14 @@
+# depslib dependency file v1.0
+1761427646 source:c:\users\carlo\onedrive\escritorio\tup\programacion-i\trabajointegrador\main.cpp
+	<iostream>
+	<ctime>
+	"juego.h"
+
+1761425415 c:\users\carlo\onedrive\escritorio\tup\programacion-i\trabajointegrador\jugada.h
+
+1761705901 c:\users\carlo\onedrive\escritorio\tup\programacion-i\trabajointegrador\juego.h
+
+1761714797 source:c:\users\carlo\onedrive\escritorio\tup\programacion-i\trabajointegrador\juego.cpp
+	<iostream>
+	"juego.h"
+
