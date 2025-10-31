@@ -1,6 +1,7 @@
 #include <iostream>
 #include <ctime>
 #include "juego.h"
+#include "creditos.h"
 
 /*
 El programa debe contar con un menú principal
@@ -38,8 +39,11 @@ int main()
 
             break;
         case 2:
+
+
             break;
         case 3:
+              mostrarCreditos();
             break;
         case 4:
             break;
