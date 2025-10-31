@@ -7,8 +7,11 @@ void juego()
     //int dados[5] = {6,4,5,4,6};
     int dados [5];
     int ronda=1, puntos=0,puntosTirada=0;
+    int puntosTotales=0;
     char nombre[20];
-
+    char lanzar;
+    int cantidadDadosArelanzar;
+    int dadosArelanzar[5]= {0,0,0,0,0};
 
     cout << "--- JUEGO ---" << endl;
 
@@ -19,9 +22,10 @@ void juego()
 
 
 
+
     while (ronda < 10 && puntosTirada !=50)
     {
-         cout<<"TURNO DE "<< nombre<< " | "<< "RONDA N. "<<ronda<<"|"<<"PUNTAJE TOTAL: " << endl;
+        cout<<"TURNO DE "<< nombre<< " | "<< "RONDA N. "<<ronda<<"|"<<"PUNTAJE TOTAL: " << puntosTotales <<endl;
         cout<<"----------------------------------------------------------------------------"<<endl;
 
         cout<<"LANZAMIENTO N.: "<<endl;
@@ -33,6 +37,57 @@ void juego()
 
 
         tiradaDados(dados);
+        mostrarDados(dados);
+
+        cout << "Lanzar algun dado de nuevo? S/N"<< endl;
+        cin >> lanzar ;
+
+        if(lanzar=='s')
+        {
+            int i =0;
+            int dado;
+            cout << "Cuantos dados  deseas lanzar otra vez ?: "<<endl;
+            cin >> cantidadDadosArelanzar;
+            cout<< " Indica que dado vas a relanzar: " << endl;
+            for(i=0; i<cantidadDadosArelanzar; i++)
+            {
+                cin >> dado;
+                dadosArelanzar[i]=dado-1;
+            }
+            for(i=0; i<cantidadDadosArelanzar; i++)
+            {
+
+                //cout << dadosArelanzar[i];
+                //cout << dados[dadosArelanzar[i]];
+                dados[dadosArelanzar[i]]=tirarDado();
+
+
+
+            }
+            mostrarDados(dados);
+            cout << "quieres  relanzar S/N: ?"<<endl;
+
+            cin >> lanzar ;
+
+            if(lanzar=='s')
+            {
+
+                for(i=0; i<cantidadDadosArelanzar; i++)
+                {
+
+                    //cout << dadosArelanzar[i];
+                    //cout << dados[dadosArelanzar[i]];
+                    dados[dadosArelanzar[i]]=tirarDado();
+
+
+
+                }
+            }
+        }
+        //mostrarDados(dadosArelanzar);
+
+
+
         mostrarDados(dados);
 
         int contadorIguales=0;
@@ -125,9 +180,9 @@ void juego()
 
 
 
-                    aux=i;
-                    //cout<< "auxiliar";
-                    //cout << aux;
+                aux=i;
+                //cout<< "auxiliar";
+                //cout << aux;
 
 
 
@@ -160,8 +215,8 @@ void juego()
 
 
         }
-          //cout << "contadorFullDosIguales"<<endl;
-         //cout << contadorFullDosIguales<<endl;
+        //cout << "contadorFullDosIguales"<<endl;
+        //cout << contadorFullDosIguales<<endl;
         //cout << contadorFullTresIguales;
 
 
@@ -214,8 +269,9 @@ void juego()
         }
 
 
-        if(contadorFullDosIguales==2){
-                puntosTirada=puntosDosIguales;
+        if(contadorFullDosIguales==2)
+        {
+            puntosTirada=puntosDosIguales;
             cout << "tus puntos son: " <<puntosTirada <<endl;
         }
 
@@ -245,7 +301,7 @@ void juego()
 
         //fin funcion poker y full
 
-
+        puntosTotales+=puntosTirada;
 
 
 
